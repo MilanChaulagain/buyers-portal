@@ -7,6 +7,7 @@ export default function Login() {
   const [form, setForm] = useState({ email: "", password: "" });
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
+  const [fieldErrors, setFieldErrors] = useState({});
   const navigate = useNavigate();
   const location = useLocation();
 
@@ -14,17 +15,37 @@ export default function Login() {
     const { name, value } = e.target;
     setForm((prev) => ({ ...prev, [name]: value }));
     setError("");
+    setFieldErrors((prev) => ({ ...prev, [name]: "" }));
+  };
+
+  const validateForm = () => {
+    const errors = {};
+    if (!form.email.trim()) {
+      errors.email = "Email is required";
+    } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email)) {
+      errors.email = "Please enter a valid email address";
+    }
+    if (!form.password) {
+      errors.password = "Password is required";
+    }
+    return errors;
   };
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+    
+    const errors = validateForm();
+    if (Object.keys(errors).length > 0) {
+      setFieldErrors(errors);
+      return;
+    }
+
     setError("");
     setLoading(true);
 
     try {
       const res = await api.post("/login", form);
       
-      // Handle both old and new response formats
       const responseData = res.data?.data || res.data;
       const token = responseData.token;
       const user = responseData.user;
@@ -37,7 +58,8 @@ export default function Login() {
         throw new Error("Invalid response format");
       }
     } catch (err) {
-      setError(err.response?.data?.message || err.message || "Login failed");
+      const errorMessage = err.response?.data?.message || err.message || "Login failed. Please try again.";
+      setError(errorMessage);
     } finally {
       setLoading(false);
     }
@@ -54,9 +76,15 @@ export default function Login() {
 
         <form onSubmit={handleSubmit} className="auth-form">
           {location.state?.message && (
-            <div className="info-message">{location.state.message}</div>
+            <div className="info-message" role="alert">
+              {location.state.message}
+            </div>
           )}
-          {error && <div className="error-message">{error}</div>}
+          {error && (
+            <div className="error-message" role="alert">
+              {error}
+            </div>
+          )}
 
           <div className="form-group">
             <label htmlFor="email">Email Address</label>
@@ -67,8 +95,16 @@ export default function Login() {
               placeholder="you@example.com"
               value={form.email}
               onChange={handleChange}
+              disabled={loading}
+              aria-invalid={fieldErrors.email ? "true" : "false"}
+              aria-describedby={fieldErrors.email ? "email-error" : undefined}
               required
             />
+            {fieldErrors.email && (
+              <small id="email-error" style={{ color: "#d13438" }}>
+                {fieldErrors.email}
+              </small>
+            )}
           </div>
 
           <div className="form-group">
@@ -80,11 +116,24 @@ export default function Login() {
               placeholder="••••••••"
               value={form.password}
               onChange={handleChange}
+              disabled={loading}
+              aria-invalid={fieldErrors.password ? "true" : "false"}
+              aria-describedby={fieldErrors.password ? "password-error" : undefined}
               required
             />
+            {fieldErrors.password && (
+              <small id="password-error" style={{ color: "#d13438" }}>
+                {fieldErrors.password}
+              </small>
+            )}
           </div>
 
-          <button type="submit" className="btn-primary" disabled={loading}>
+          <button 
+            type="submit" 
+            className="btn-primary" 
+            disabled={loading}
+            aria-busy={loading}
+          >
             {loading ? "Signing in..." : "Sign In"}
           </button>
         </form>
@@ -93,7 +142,7 @@ export default function Login() {
           <p>
             Don't have an account?{" "}
             <Link to="/register" className="auth-link">
-              Register here
+              Create one now
             </Link>
           </p>
         </div>
