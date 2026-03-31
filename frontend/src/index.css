@@ -1,0 +1,128 @@
+:root {
+  --brand-500: #0078d4;
+  --brand-600: #106ebe;
+  --brand-050: #eff6fc;
+  --text-900: #17202f;
+  --text-700: #3e4a61;
+  --text-500: #5f6c84;
+  --surface-000: #ffffff;
+  --surface-050: #f7f9fc;
+  --surface-100: #f0f4fa;
+  --border-100: #dde6f1;
+  --border-200: #c9d6e7;
+  --success-500: #107c10;
+  --error-500: #d13438;
+  --warning-500: #d29200;
+  --focus-ring: rgba(0, 120, 212, 0.24);
+  --shadow-sm: 0 1px 2px rgba(23, 32, 47, 0.08);
+  --shadow-md: 0 8px 24px rgba(23, 32, 47, 0.08);
+  --shadow-lg: 0 18px 42px rgba(23, 32, 47, 0.12);
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 18px;
+  --sans: "Segoe UI Variable Text", "Segoe UI", "Tahoma", sans-serif;
+  font: 16px/1.5 var(--sans);
+  color: var(--text-900);
+  background: var(--surface-050);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  min-height: 100vh;
+  color: var(--text-900);
+  background:
+    radial-gradient(circle at 12% -8%, #d8ecff 0%, transparent 38%),
+    radial-gradient(circle at 105% 12%, #e5f1ff 0%, transparent 30%),
+    linear-gradient(180deg, #f7f9fc 0%, #f3f7fb 100%);
+}
+
+#root {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  margin: 0;
+  font-weight: 650;
+  line-height: 1.2;
+  color: var(--text-900);
+}
+
+h1 {
+  font-size: 2.5rem;
+}
+
+h2 {
+  font-size: 2rem;
+}
+
+h3 {
+  font-size: 1.5rem;
+}
+
+p {
+  margin: 0;
+  color: var(--text-500);
+}
+
+a {
+  color: var(--brand-500);
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+button {
+  font-family: var(--sans);
+  cursor: pointer;
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm);
+  padding: 10px 16px;
+  font-size: 1rem;
+  font-weight: 600;
+  transition: background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease,
+    box-shadow 0.18s ease, transform 0.18s ease;
+}
+
+button:disabled {
+  opacity: 0.62;
+  cursor: not-allowed;
+}
+
+input, textarea {
+  font-family: var(--sans);
+  font-size: 1rem;
+  border: 1px solid var(--border-200);
+  border-radius: var(--radius-sm);
+  padding: 10px 12px;
+  background: var(--surface-000);
+  color: var(--text-900);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+input:focus,
+textarea:focus,
+button:focus-visible,
+a:focus-visible {
+  outline: none;
+  border-color: var(--brand-500);
+  box-shadow: 0 0 0 3px var(--focus-ring);
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: var(--text-500);
+}
+
